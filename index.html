@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Austrian Farmland and the Rainfall of 2024</title>
+<link rel="icon" href="data:,">
+<style>
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #f3f3f3;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: sans-serif;
+}
+
+
+select {
+  width: 100%;
+  height: 40px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<svg id="chart" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="white"/>
+  <text x="60" y="70" font-size="30" font-weight="bold">Austrian Farmland and Rain 2024</text>
+  <text x="60" y="115" font-size="14">Region</text>
+  <text x="340" y="115" font-size="14">Crop</text>
+
+  <foreignObject x="60" y="122" width="260" height="44">
+    <select id="region-select">
+      <option>Austria</option>
+    </select>
+  </foreignObject>
+
+  <foreignObject x="340" y="122" width="300" height="44">
+    <select id="crop-select">
+      <option>All crops</option>
+    </select>
+  </foreignObject>
+
+  <text id="map-title" x="60" y="240" font-size="24" font-weight="bold">2024 Rainfall in Every 1 km Cell</text>
+  <g id="cells" shape-rendering="crispEdges"></g>
+  <g id="states"></g>
+  <g id="map-legend"></g>
+
+  <text id="list-title" x="980" y="240" font-size="24" font-weight="bold">Crops and Optimum Rainfall</text>
+
+  <g font-size="15">
+    <text x="980" y="315">Crop</text>
+    <text x="1130" y="315">Share of the 1 km Cell</text>
+    <text x="1750" y="315" text-anchor="end">Unsuitable</text>
+    <text x="1650" y="315" text-anchor="end">Tolerable</text>
+    <text x="1550" y="315" text-anchor="end">Optimal</text>
+  </g>
+
+  <g id="rows"></g>
+
+  <g font-size="15">
+    <rect x="980" y="990" width="18" height="18" fill="#21918c"/>
+    <text x="1006" y="1004">Optimal</text>
+    <rect x="1180" y="990" width="18" height="18" fill="#f2c12e"/>
+    <text x="1206" y="1004">Tolerable</text>
+    <rect x="1380" y="990" width="18" height="18" fill="#7b3294"/>
+    <text x="1406" y="1004">Unsuitable</text>
+  </g>
+
+  <text x="60" y="1050" font-size="14">Data: AMA INVEKOS 2024, GeoSphere Austria SPARTACUS, FAO ECOCROP</text>
+</svg>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

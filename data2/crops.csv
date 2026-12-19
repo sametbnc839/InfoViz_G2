@@ -1,0 +1,13 @@
+crop,rain_min,opt_min,opt_max,rain_max
+Sugar beet,500,650,900,1200
+Soft wheat,300,750,900,1600
+Rapeseed,400,500,1000,2800
+Barley,200,500,1000,2000
+Pumpkin,300,600,1500,2800
+Soybean,450,600,1500,1800
+Sunflower,300,600,1000,1600
+Potato,250,500,800,2000
+Durum wheat,400,500,700,800
+Maize,400,600,1200,1800
+Grapevine,400,700,850,1200
+Rye,400,600,1000,2000
