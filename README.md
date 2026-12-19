@@ -1,13 +1,13 @@
 ## How To Run
 The page needs a local server. Opening index.html directly does not work. You can use live server extentions on your IDE or run python -m http.server and open http://localhost:8000.
 
-##Files
-index.html: the page file
-main.js: js code
-prepare.py: genreates data used in project
-data/cells.csv: rain of every 1 km cell
-data/crops.csv: rain needs of crops (from ECOCROP)
-data/states.geojson: borders of the Austrian states
+## Files
+-index.html: the page file
+-main.js: js code
+-prepare.py: genreates data used in project
+-data/cells.csv: rain of every 1 km cell
+-data/crops.csv: rain needs of crops (from ECOCROP)
+-data/states.geojson: borders of the Austrian states
 
 ## How Classes Work
 Each cell is compared with the crop's rain range from ECOCROP. Optimal, tolerable, unsuitable calcualted with opt_min and opt_max from ECOCORP and rain_min, rain_max. 
