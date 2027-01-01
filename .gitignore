@@ -1,3 +1,6 @@
-data/*.nc
-data/ECOCROP_growing_seasons_2024.csv
+__pycache__/
+*.pyc
+.venv/
 .DS_Store
+data/*.nc
+data/*.parquet
