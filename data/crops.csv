@@ -1,13 +1,13 @@
-crop,rain_min,opt_min,opt_max,rain_max
-Sugar beet,500,650,900,1200
-Soft wheat,300,750,900,1600
-Rapeseed,400,500,1000,2800
-Barley,200,500,1000,2000
-Pumpkin,300,600,1500,2800
-Soybean,450,600,1500,1800
-Sunflower,300,600,1000,1600
-Potato,250,500,800,2000
-Durum wheat,400,500,700,800
-Maize,400,600,1200,1800
-Grapevine,400,700,850,1200
-Rye,400,600,1000,2000
+crop,key,species,rain_min,opt_min,opt_max,rain_max,temp_min,temp_opt_min,temp_opt_max,temp_max,max_altitude,killing_temp,season_start,season_end
+Sugar beet,sugar_beet,Beta vulgaris var. saccharifera,250.0,400.0,700.0,1000.0,7.0,15.0,25.0,30.0,2100.0,-1.0,2024-06-04,2024-09-11
+Soft wheat,soft_wheat,Triticum aestivum,300.0,750.0,900.0,1600.0,5.0,15.0,23.0,27.0,4500.0,0.0,2024-04-28,2024-10-14
+Rapeseed,rapeseed,Brassica napus,400.0,500.0,1000.0,2800.0,5.0,15.0,25.0,41.0,2000.0,-6.0,2024-03-30,2024-10-28
+Barley,barley,Hordeum vulgare,200.0,500.0,1000.0,2000.0,2.0,15.0,20.0,40.0,4400.0,0.0,2024-04-28,2024-10-09
+Pumpkin,pumpkin,Cucurbita pepo,300.0,600.0,1500.0,2800.0,6.0,17.0,30.0,40.0,1000.0,,2024-06-28,2024-09-05
+Soybean,soybean,Glycine max,450.0,600.0,1500.0,1800.0,10.0,20.0,33.0,38.0,3000.0,,2024-05-07,2024-09-11
+Sunflower,sunflower,Helianthus annuus,300.0,600.0,1000.0,1600.0,5.0,17.0,34.0,45.0,2600.0,0.0,2024-04-29,2024-09-10
+Potato,potato,Solanum tuberosum,250.0,500.0,800.0,2000.0,7.0,15.0,25.0,30.0,2800.0,0.0,2024-05-10,2024-09-11
+Durum wheat,durum_wheat,Triticum durum,400.0,500.0,700.0,800.0,6.0,17.0,25.0,30.0,,,2024-04-30,2024-09-26
+Maize,maize,Zea mays,400.0,600.0,1200.0,1800.0,10.0,18.0,33.0,47.0,4000.0,,2024-03-30,2024-10-30
+Grapevine,grapevine,Vitis vinifera,400.0,700.0,850.0,1200.0,10.0,18.0,30.0,38.0,2000.0,-3.0,2024-03-30,2024-10-30
+Rye,rye,Secale cereale,400.0,600.0,1000.0,2000.0,3.0,15.0,20.0,31.0,4300.0,-1.0,2024-04-27,2024-11-02

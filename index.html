@@ -15,64 +15,81 @@ body {
 svg {
   display: block;
   width: 100%;
-  height: 100%;
-  font-family: sans-serif;
+  height: auto;
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 
 select {
   width: 100%;
-  height: 40px;
-  font-size: 17px;
+  height: 34px;
+  padding: 0 8px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: white;
+}
+.sort {
+  cursor: pointer;
 }
 </style>
 </head>
 <body>
 <svg id="chart" viewBox="0 0 1920 1080">
   <rect width="1920" height="1080" fill="white"/>
-  <text x="60" y="70" font-size="30" font-weight="bold">Austrian Farmland and Rain 2024</text>
-  <text x="60" y="115" font-size="14">Region</text>
-  <text x="340" y="115" font-size="14">Crop</text>
+  <text x="60" y="70" font-size="30" font-weight="bold">Climate Suitability of Crops in Austria 2024</text>
+  <text x="980" y="42" font-size="14">Region</text>
+  <text x="1200" y="42" font-size="14">Crop</text>
 
-  <foreignObject x="60" y="122" width="260" height="44">
+  <foreignObject x="980" y="48" width="200" height="38">   
     <select id="region-select">
       <option>Austria</option>
     </select>
   </foreignObject>
 
-  <foreignObject x="340" y="122" width="300" height="44">
+  <foreignObject x="1200" y="48" width="200" height="38">
     <select id="crop-select">
       <option>All crops</option>
     </select>
   </foreignObject>
-
-  <text id="map-title" x="60" y="240" font-size="24" font-weight="bold">2024 Rainfall in Every 1 km Cell</text>
-  <g id="cells" shape-rendering="crispEdges"></g>
-  <g id="states"></g>
+  <g transform="translate(0,-90)">
+  <text id="map-title" x="60" y="240" font-size="20" font-weight="bold">2024 Rainfall in Every 1 km Cell</text>
+  <clipPath id="map-clip"><rect x="60" y="265" width="860" height="440"/></clipPath>
+  <g clip-path="url(#map-clip)">
+    <g id="cells" shape-rendering="crispEdges"></g>
+    <g id="states"></g>
+    <rect id="selected-cell" fill="none" stroke="black" stroke-width="3" pointer-events="none"/>
+  </g>
   <g id="map-legend"></g>
 
-  <text id="list-title" x="980" y="240" font-size="24" font-weight="bold">Crops and Optimum Rainfall</text>
+  <text id="list-title" x="980" y="240" font-size="20" font-weight="bold">Crops and Optimum Rainfall</text>
 
-  <g font-size="15">
-    <text x="980" y="315">Crop</text>
-    <text x="1130" y="315">Share of the 1 km Cell</text>
-    <text x="1750" y="315" text-anchor="end">Unsuitable</text>
-    <text x="1650" y="315" text-anchor="end">Tolerable</text>
-    <text x="1550" y="315" text-anchor="end">Optimal</text>
-  </g>
+  <g font-size="14" fill="#555">
+  <text x="980" y="285">#</text>
+  <text x="1005" y="285">Crop</text>
+  <text x="1120" y="285">Share of 1 km cells</text>
+  <text class="sort" data-sort="optimal" x="1470" y="285" text-anchor="end">Optimal ▾</text>
+  <text class="sort" data-sort="tolerable" x="1560" y="285" text-anchor="end">Tolerable ▾</text>
+  <text class="sort" data-sort="unsuitable" x="1660" y="285" text-anchor="end">Unsuitable ▾</text>
+  <text x="1682" y="285">Missing limits</text>
+</g>
 
-  <g id="rows"></g>
+<g id="rows"></g>
 
-  <g font-size="15">
-    <rect x="980" y="990" width="18" height="18" fill="#21918c"/>
-    <text x="1006" y="1004">Optimal</text>
-    <rect x="1180" y="990" width="18" height="18" fill="#f2c12e"/>
-    <text x="1206" y="1004">Tolerable</text>
-    <rect x="1380" y="990" width="18" height="18" fill="#7b3294"/>
-    <text x="1406" y="1004">Unsuitable</text>
-  </g>
+<g font-size="15" transform="translate(0,-275)">
+  <rect x="980" y="990" width="18" height="18" fill="#21918c"/>
+  <text x="1006" y="1004">Optimal</text>
+  <rect x="1110" y="990" width="18" height="18" fill="#f2c12e"/>
+  <text x="1136" y="1004">Tolerable</text>
+  <rect x="1250" y="990" width="18" height="18" fill="#7b3294"/>
+  <text x="1276" y="1004">Unsuitable</text>
+</g>
 
-  <text x="60" y="1050" font-size="14">Data: AMA INVEKOS 2024, GeoSphere Austria SPARTACUS, FAO ECOCROP</text>
+<text id="cell-title" x="60" y="790" font-size="20" font-weight="bold"></text>
+<text id="cell-note" x="60" y="816" font-size="15" fill="#444"></text>
+<g id="bands"></g>
+
+<text x="60" y="1150" font-size="14">Data: AMA INVEKOS 2024, GeoSphere Austria SPARTACUS, FAO ECOCROP</text></g>
 </svg>
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script src="main.js"></script>
